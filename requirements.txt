@@ -1,0 +1,41 @@
+fiftyone~=1.8.1 # 1.5.0
+umap-learn>=0.5
+ipywidgets>=7.0.0
+anywidget # To use the FigureWidget class, for embeddings visualization in the jupyter notebook
+
+open_clip_torch # For using pen_clip in fiftyone
+
+onnx
+tqdm
+
+dvc
+dvclive # For training
+# dvc-gdrive
+
+# for creating tfrecords
+# numpy<2 # Required for tf=2.10.*
+imagesize
+matplotlib<3.10 # to avoid AttributeError: 'FigureCanvasAgg' object has no attribute 'tostring_rgb'.
+
+# for inference
+mediapipe==0.10.11
+
+# For training
+keras>=3
+keras_tuner
+seaborn
+statsmodels
+tf2onnx
+
+# For model evaluation script
+opencv-python
+
+# # for transforming markdown to pandas
+# mdpd
+# # For transforming markdown to excel including formatting
+# openpyxl
+
+# Avoid pydantic import error for fiftyone 1.5.0
+# pydantic<2
+# For using siglip-base-patch16-224-torch
+transformers>=4.51

@@ -1,0 +1,67 @@
+data:
+  data_check_n_samples: 100
+  img_size: 224
+  margin_size: 8
+  # dataset_tag: null #training_test_100 #'DV1.2'
+  train_dataset_tag: train # train #train_100 # train_DV1.1 # train_DV1.1_near_duplicates_0.1 # train # null # train_DV1.1_duplicates_0.001 # train # train_DV1.2
+  val_dataset_tag: val # val # val_clean
+train:
+  random_seed: ~ #42
+  model_name: model_out_full
+  backbone_type: MobileNetV2
+  batch_size: 16 # 8 # 32
+  dropout_rate: 0.4 # 0.3
+  epochs_frozen: 0 # 20
+  fc1_layer: 512
+  fc2_layer: 32
+  img_size: 224
+  lr_frozen: 0.00005 # 0.01
+  lr_unfrozen: 0.00005 # 0.001
+  keras_tuner:
+    epochs_kt_search: 30
+    fc1_layer_kt:
+    - 512
+    # - 1024
+    fc2_layer_kt:
+    - 32
+    # - 64
+    lr_frozen_kt:
+    - 0.001 # 0.01
+    # - 0.0001
+    lr_unfrozen_kt:
+    - 0.0001 # 0.001
+    - 0.001
+    - 0.0005
+    - 0.00005
+    - 0.00001
+    max_epochs_kt: 20
+  lr_decay: 0.98
+  margin_size: 8
+  patience: 10
+  # TODO hay que poner bien el test
+  test_dataset: test_tfrecord/tfrecord_gc_test_users_n20528.tfrecord # dvcassets/data/test_real.tfrecord # dvcassets/data/val.tfrecord
+  test_n_samples: 20528
+  test_raw_dataset: test_tfrecord/tfrecord_gc_test_users_raw_n22251.tfrecord # dvcassets/data/test_real.tfrecord # dvcassets/data/val.tfrecord
+  test_raw_n_samples: 22251
+  val_raw_dataset: test_tfrecord/tfrecord_gc_val_raw_n15823.tfrecord # dvcassets/data/test_real.tfrecord # dvcassets/data/val.tfrecord
+  val_raw_n_samples: 15823
+  total_epochs: 100 # 40 # 50
+  use_ckpt: false
+  use_pretrain: imagenet # trained_models/20250217_zonified_mse_metric/model_out_Training_full_dataset_full_val_new_loss.h5 # imagenet #dclsense_fine_tuned.onnx
+  verbose: true # true
+  grid_size: 5
+  t_mul: 2.0
+  keras_backend: tensorflow # torch # jax
+test:
+  model_path: dvcassets/models/model_out.weights.h5 # trained_models/20250130_balanced_validation/model_out_Experiment_curated_val_clean.h5
+  face_data_tracker:
+    eye_center_x_offset: 2
+    eye_center_y_offset: 2
+    eye_center_z_offset: 20
+    max_eye_center_x_offset_range: 10
+    max_eye_center_y_offset_range: 10
+    max_eye_center_z_offset_range: 50
+    max_num_faces: 1
+    min_detection_confidence: 0.5
+    min_face_presence_confidence: 0.5
+    min_tracking_confidence: 0.5
